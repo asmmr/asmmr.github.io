@@ -1,16 +1,25 @@
-## This is the first page Academic pahe
+# Academic profile
 
-<!--
-**asmmr/asmmr** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+The site is ready for GitHub Pages. Copy the contents of this folder into the configured publishing source of `asmmr/asmmr.github.io`, keeping the directory structure. The site requires no build step.
 
-Here are some ideas to get you started:
+## Preview locally
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+From this folder, run `python -m http.server 8000` and open <http://localhost:8000/>. The preview uses HTTP to load the JSON files.
+
+## Add a course
+
+Open `data/courses.json` in GitHub and click Edit. Add an object in the appropriate level array. Each object needs a title. A course page link is optional.
+
+```json
+{"title": "Applied Machine Learning", "url": "https://example.org/course"}
+```
+
+## Add a publication
+
+Open `data/publications.json` in GitHub and click Edit. Add an object with the title, citation, and numeric year. Use `null` if the year is unknown. The DOI or publisher URL is optional.
+
+```json
+{"title": "Paper title", "citation": "Authors. Journal or conference, volume and pages.", "year": 2027, "url": "https://doi.org/10.xxxx/example"}
+```
+
+Use commas between records, with no trailing comma. Commit your change to the publishing branch. The site sorts publications by year and generates the filter options from the data. The course list and publication count also update from the data.
