@@ -23,3 +23,14 @@ Open `data/publications.json` in GitHub and click Edit. Add an object with the t
 ```
 
 Use commas between records, with no trailing comma. Commit your change to the publishing branch. The site sorts publications by year and generates the filter options from the data. The course list and publication count also update from the data.
+
+## Site pages
+
+- `index.html` Home and professional summary
+- `research.html` Research statement, funded projects and software
+- `publications.html` Searchable publications and book chapters
+- `teaching.html` Courses by level and supervision
+- `service.html` Institutional service, committees, talks and training
+- `cv.html` Career, education, skills, qualifications and full section index
+
+The public site uses the CV supplied on 10 December 2026. Personal phone, home addresses and family particulars are omitted. Project and service entries come from the CV. To update those entries, edit the relevant section in the corresponding HTML page. The course and publication lists are managed through JSON as described above.

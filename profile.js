@@ -66,8 +66,10 @@ async function showCourses() {
   const courses = await loadData('courses');
   const container = document.querySelector('#course-list');
   let total = 0;
+  const levelIds = {'MPhil and PhD': 'mphil', 'Master’s': 'masters', Undergraduate: 'undergraduate'};
   for (const [level, entries] of Object.entries(courses)) {
     const block = element('div', '', 'item');
+    if (levelIds[level]) block.id = levelIds[level];
     const list = element('ul', '', 'course-list');
     for (const course of entries) {
       const item = element('li', course.title);
@@ -81,13 +83,17 @@ async function showCourses() {
     container.append(block);
     total += entries.length;
   }
+  const targetId = window.location.hash.slice(1);
+  if (Object.values(levelIds).includes(targetId)) {
+    document.getElementById(targetId)?.scrollIntoView();
+  }
   document.querySelector('#course-status').textContent =
     total + (total === 1 ? ' course listing' : ' course listings');
 }
 
-showPublications().catch(() => {
+if (document.querySelector('#papers')) showPublications().catch(() => {
   document.querySelector('#count').textContent = 'The publication list could not be loaded.';
 });
-showCourses().catch(() => {
+if (document.querySelector('#course-list')) showCourses().catch(() => {
   document.querySelector('#course-status').textContent = 'The course list could not be loaded.';
 });
